@@ -5,6 +5,8 @@ import FallingPetals from "./FallingPetals";
 import InvitationCard from "./InvitationCard";
 import OpenedHero from "./OpenedHero";
 import MusicButton from "./MusicButton";
+import FlipCardsSection from "./FlipCardsSection";
+import LoveQuoteSection from "./LoveQuoteSection";
 
 export default function Hero() {
   const [isOpened, setIsOpened] = useState(false);
@@ -30,7 +32,13 @@ export default function Hero() {
             <InvitationCard onOpen={() => setIsOpened(true)} />
           </>
         ) : (
-          <OpenedHero />
+          <>
+                    <OpenedHero />
+                  <FlipCardsSection />
+                  <LoveQuoteSection />
+          </>
+
+
         )}
       </section>
 

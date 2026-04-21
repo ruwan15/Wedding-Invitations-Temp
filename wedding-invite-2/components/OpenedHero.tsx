@@ -1,25 +1,47 @@
 "use client";
 
+import EnvelopeSection from "./EnvelopeSection";
+import FlipCardsSection from "./FlipCardsSection";
+
 export default function OpenedHero() {
   return (
-    <div className="animate-fadeIn mx-auto max-w-3xl text-center">
-      <p className="mb-3 text-sm tracking-[0.35em] text-[#c78663]">
-        WITH JOY IN OUR HEARTS
-      </p>
+    <section className="relative isolate min-h-screen overflow-hidden bg-[#f6efe7] px-3 py-2 sm:px-4 md:px-8">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.75),_rgba(246,239,231,0.96)_55%,_rgba(239,229,217,1)_100%)]" />
 
-      <h2 className="text-4xl text-[#b96d4c] sm:text-6xl">
-        Hashimi & Zerlin
-      </h2>
+<div className="relative mx-auto flex min-h-[96vh] w-full max-w-[1850px] flex-col items-center justify-start pt-2 sm:pt-4 md:min-h-screen md:pt-0">        <div className="w-full text-center">
+          <p className="mb-2 text-[9px] tracking-[0.42em] text-[#d2a489] sm:mb-3 sm:text-[10px] md:mt-10 md:text-xs">
+            WITH JOY IN OUR HEARTS
+          </p>
 
-      <p className="mt-6 text-base leading-8 text-[#8c6c5a] sm:text-lg">
-        Together with our families, we warmly invite you to celebrate
-        our wedding and share in the joy of this special day.
-      </p>
+          <h1 className="text-[2rem] italic leading-none text-[#ca7750] sm:text-[3rem] md:text-[4.3rem] lg:text-[5rem]">
+            You&apos;re Invited!
+          </h1>
 
-      <div className="mt-10 text-[#a76d52]">
-        <p className="text-sm tracking-[0.3em]">SATURDAY</p>
-        <p className="mt-2 text-2xl">23 May 2026</p>
+          <p className="mt-3 text-[10px] tracking-[0.28em] text-[#dec6b7] sm:text-xs md:mt-4 md:text-base">
+            TO THE WEDDING OF
+          </p>
+        </div>
+
+        <div className="mt-3 flex w-full items-center justify-center gap-2 sm:mt-4 sm:gap-3 md:mt-5 md:gap-6">
+          <h2 className="text-[2.2rem] leading-none text-[#ca7750] sm:text-[3.2rem] md:text-[4.8rem] lg:text-[5.8rem]">
+            Hashimi
+          </h2>
+
+          <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+            <span className="h-px w-4 bg-[#ead8cb] sm:w-6 md:w-10" />
+            <span className="text-sm text-[#e2bbad] sm:text-base md:text-2xl">
+              ♡
+            </span>
+            <span className="h-px w-4 bg-[#ead8cb] sm:w-6 md:w-10" />
+          </div>
+
+          <h2 className="text-[2.2rem] leading-none text-[#ca7750] sm:text-[3.2rem] md:text-[4.8rem] lg:text-[5.8rem]">
+            Zerlin
+          </h2>
+        </div>
+
+        <EnvelopeSection />
       </div>
-    </div>
+    </section>
   );
 }
