@@ -5,7 +5,6 @@ import { EnvelopeShell } from "./Envelope/EnvelopeShell";
 import { EnvelopeSeal } from "./Envelope/EnvelopeSeal";
 import { EnvelopeLines } from "./Envelope/EnvelopeLines";
 import { InviteCard } from "./Card/InviteCard";
-import { easeSmooth } from "@/lib/motion-presets";
 import { invitationContent } from "@/data/invitation-content";
 import type { HeroPhase } from "@/hooks/useInvitationSequence";
 
@@ -18,90 +17,102 @@ type Props = {
 export function InvitationStage({
   phase,
   openInvitation,
-  replay,
 }: Props) {
-  const isOpening = phase === "opening";
-  const isRevealed = phase === "revealed";
-  const isOpen = isOpening || isRevealed;
+  const isOpen = phase === "opening" || phase === "revealed";
 
   return (
-    <div className="mx-auto w-full max-w-[1500px] rounded-[36px] border border-[#e4d7ce] bg-[linear-gradient(90deg,#f5efe9_0%,#fbf9f7_42%,#f4f1ee_65%,#ecebea_100%)] shadow-[0_20px_60px_rgba(100,70,50,0.06)]">
-      <div className="relative h-[78vh] min-h-[620px] overflow-hidden rounded-[36px] md:h-[86vh] md:min-h-[760px]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.55),transparent_32%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.2),rgba(255,255,255,0))]" />
-
-        <EnvelopeLines />
+    <div className="mx-auto w-full max-w-[1820px] rounded-[42px] border border-[#e7d7ca] bg-[#f4ede7] shadow-[0_18px_60px_rgba(95,68,44,0.06)]">
+      <div className="relative h-[92vh] min-h-[760px] overflow-hidden rounded-[42px] md:h-[94vh] md:min-h-[860px]">
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#efe7df_0%,#f6f4f1_36%,#f3f1ef_64%,#ebe9e8_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_28%_22%,rgba(255,255,255,0.55),transparent_34%)]" />
 
         {!isOpen && (
-          <div className="absolute left-1/2 top-10 z-30 -translate-x-1/2 text-[11px] uppercase tracking-[0.35em] text-[#b7a79b] md:text-[13px]">
+          <div className="absolute left-1/2 top-5 z-40 -translate-x-1/2 text-[12px] uppercase tracking-[0.35em] text-[#bfaea0] md:top-6 md:text-[13px]">
             Click to open invitation
           </div>
         )}
 
+        {/* background lines/circles */}
+        <EnvelopeLines isOpen={isOpen} />
+
+        {/* invitation card */}
         <motion.div
           initial={false}
           animate={{
-            x: isOpen ? "-9%" : "0%",
+            opacity: 1,
+            x: isOpen ? 60 : 0,
           }}
-          transition={{ duration: 1.05, ease: easeSmooth }}
-          className="
-            absolute left-1/2 top-1/2 z-20
-            h-[420px] w-[290px]
-            -translate-x-1/2 -translate-y-1/2
-            md:h-[560px] md:w-[390px]
-          "
-        >
-          <EnvelopeShell />
-        </motion.div>
-
-        <motion.div
-          initial={false}
-          animate={{
-            opacity: isOpen ? 0 : 1,
-            scale: isOpen ? 0.88 : 1,
-          }}
-          transition={{ duration: 0.28 }}
-          className="
-            absolute left-1/2 top-1/2 z-30
-            -translate-x-[88%] -translate-y-[8%]
-            md:-translate-x-[92%] md:-translate-y-[8%]
-          "
-        >
-          <EnvelopeSeal onClick={openInvitation} />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={
-            isOpen
-              ? {
-                  opacity: 1,
-                  x: 0,
-                }
-              : {
-                  opacity: 0,
-                  x: -30,
-                }
-          }
-          transition={{ duration: 0.45, delay: 0.15 }}
+          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
           className="
             absolute left-1/2 top-1/2 z-10
-            h-[420px] w-[290px]
-            -translate-y-1/2 translate-x-[4%]
-            md:h-[560px] md:w-[390px] md:translate-x-[2%]
+            h-[560px] w-[350px]
+            -translate-y-1/2
+            md:h-[740px] md:w-[455px]
           "
+          style={{
+            marginLeft: "80px",
+          }}
         >
           <InviteCard content={invitationContent} />
         </motion.div>
 
-        {isRevealed && (
-          <button
-            type="button"
-            onClick={replay}
-            className="absolute bottom-6 left-1/2 z-30 -translate-x-1/2 rounded-full border border-[#cdb9a9] bg-white/70 px-4 py-2 text-[11px] uppercase tracking-[0.28em] text-[#9c7f6e] backdrop-blur md:bottom-8"
+        {/* pale backing sheet behind cover */}
+        <motion.div
+          initial={false}
+          animate={{
+            x: isOpen ? -30 : 0,
+            opacity: 1,
+          }}
+          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+          className="
+            absolute left-1/2 top-1/2 z-20
+            h-[560px] w-[65px]
+            -translate-y-1/2
+            bg-white/35
+            md:h-[740px] md:w-[78px]
+          "
+          style={{
+            marginLeft: "12px",
+          }}
+        />
+
+        {/* purple cover */}
+        <motion.div
+          initial={false}
+          animate={{
+            x: isOpen ? -82 : 0,
+          }}
+          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+          className="
+            absolute left-1/2 top-1/2 z-30
+            h-[560px] w-[400px]
+            -translate-y-1/2
+            md:h-[740px] md:w-[510px]
+          "
+          style={{
+            marginLeft: "-150px",
+          }}
+        >
+          <EnvelopeShell />
+        </motion.div>
+
+        {/* decorative seal + stems only when closed */}
+        {!isOpen && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            animate={{ opacity: isOpen ? 0 : 1 }}
+            transition={{ duration: 0.2 }}
+            className="
+              absolute left-1/2 top-1/2 z-40
+              -translate-y-1/2
+            "
+            style={{
+              marginLeft: "-145px",
+              marginTop: "18px",
+            }}
           >
-            Reset
-          </button>
+            <EnvelopeSeal onClick={openInvitation} />
+          </motion.div>
         )}
       </div>
     </div>

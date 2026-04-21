@@ -1,26 +1,26 @@
-export function EnvelopeLines() {
+type Props = {
+  isOpen?: boolean;
+};
+
+export function EnvelopeLines({ isOpen = false }: Props) {
   return (
     <div className="pointer-events-none absolute inset-0">
-      <div className="absolute left-[7%] top-[21%] h-px w-[18%] bg-[#d7c5b7] md:left-[8%] md:top-[22%] md:w-[16%]" />
-      <div className="absolute left-[7%] top-[25%] h-px w-[18%] bg-[#d7c5b7] md:left-[8%] md:top-[26%] md:w-[16%]" />
+      {/* top left lines */}
+      <div className="absolute left-[8%] top-[24%] h-px w-[16%] bg-[#d9c6b7] md:left-[8%] md:top-[24%] md:w-[16%]" />
+      <div className="absolute left-[8%] top-[28%] h-px w-[16%] bg-[#d9c6b7] md:left-[8%] md:top-[28.5%] md:w-[16%]" />
 
-      <div className="absolute right-[7%] top-[21%] h-px w-[18%] bg-[#d7c5b7] md:right-[8%] md:top-[22%] md:w-[16%]" />
-      <div className="absolute right-[7%] top-[25%] h-px w-[18%] bg-[#d7c5b7] md:right-[8%] md:top-[26%] md:w-[16%]" />
+      {/* top right lines */}
+      <div className="absolute right-[8%] top-[24%] h-px w-[16%] bg-[#d9c6b7] md:right-[8%] md:top-[24%] md:w-[16%]" />
+      <div className="absolute right-[8%] top-[28%] h-px w-[16%] bg-[#d9c6b7] md:right-[8%] md:top-[28.5%] md:w-[16%]" />
 
-      <div className="absolute left-[9%] top-[64%] h-[140px] w-[140px] rounded-full border border-[#e5d8cf] md:left-[10%] md:top-[63%] md:h-[180px] md:w-[180px]" />
-      <div className="absolute right-[10%] top-[20%] h-[120px] w-[120px] rounded-full border border-[#e5d8cf] md:right-[11%] md:top-[21%] md:h-[160px] md:w-[160px]" />
+      {/* background circles */}
+      <div className="absolute left-[10%] top-[68%] h-[180px] w-[180px] rounded-full border border-[#ead8cb] md:left-[10%] md:top-[67%] md:h-[220px] md:w-[220px]" />
+      <div className="absolute right-[11%] top-[22%] h-[160px] w-[160px] rounded-full border border-[#ead8cb] md:right-[11%] md:top-[21%] md:h-[200px] md:w-[200px]" />
 
-      <div className="absolute left-1/2 top-1/2 z-[25] -translate-x-[73%] -translate-y-[16%] rotate-[-8deg]">
-        <div className="h-px w-[150px] bg-[#dfe2e5] shadow-[0_0_2px_rgba(255,255,255,0.9)] md:w-[210px]" />
-      </div>
-
-      <div className="absolute left-1/2 top-1/2 z-[25] -translate-x-[73%] -translate-y-[-2%]">
-        <div className="h-px w-[150px] bg-[#dfe2e5] shadow-[0_0_2px_rgba(255,255,255,0.9)] md:w-[210px]" />
-      </div>
-
-      <div className="absolute left-1/2 top-1/2 z-[25] -translate-x-[73%] translate-y-[12%] rotate-[8deg]">
-        <div className="h-px w-[150px] bg-[#dfe2e5] shadow-[0_0_2px_rgba(255,255,255,0.9)] md:w-[210px]" />
-      </div>
+      {/* hide visual clutter after open */}
+      {isOpen && (
+        <div className="absolute inset-0 bg-transparent" />
+      )}
     </div>
   );
 }

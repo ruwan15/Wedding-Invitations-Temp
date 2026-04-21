@@ -7,24 +7,34 @@ export function EnvelopeSeal({ onClick }: Props) {
     <button
       type="button"
       onClick={onClick}
-      className="group relative bg-transparent"
+      className="group relative h-[180px] w-[280px] bg-transparent md:h-[220px] md:w-[340px]"
     >
-      <div className="absolute -left-1 top-[-74px] h-[82px] w-[46px] rotate-[-14deg] opacity-80 md:top-[-92px] md:h-[100px] md:w-[56px]">
-        <div className="absolute bottom-0 left-1/2 h-full w-px -translate-x-1/2 bg-[linear-gradient(180deg,transparent,#d6d0cb_40%,#e8e1db_100%)]" />
-        <div className="absolute left-[48%] top-[10%] h-[16px] w-px rotate-[-35deg] bg-[#ebe4dd]" />
-        <div className="absolute left-[54%] top-[22%] h-[18px] w-px rotate-[28deg] bg-[#ebe4dd]" />
-        <div className="absolute left-[38%] top-[36%] h-[16px] w-px rotate-[-38deg] bg-[#ebe4dd]" />
-        <div className="absolute left-[58%] top-[46%] h-[16px] w-px rotate-[34deg] bg-[#ebe4dd]" />
-        <div className="absolute left-[34%] top-[58%] h-[14px] w-px rotate-[-30deg] bg-[#ebe4dd]" />
-        <div className="absolute left-[62%] top-[64%] h-[12px] w-px rotate-[26deg] bg-[#ebe4dd]" />
+      {/* dried flower */}
+      <div className="absolute left-[78px] top-[8px] h-[86px] w-[42px] rotate-[-12deg] opacity-90 md:left-[95px] md:top-[8px] md:h-[104px] md:w-[52px]">
+        <div className="absolute bottom-0 left-1/2 h-full w-px -translate-x-1/2 bg-[linear-gradient(180deg,transparent,#ece7df_38%,#e4ddd4_100%)]" />
+
+        <div className="absolute left-[42%] top-[8%] h-[16px] w-px rotate-[-28deg] bg-[#ece7df]" />
+        <div className="absolute left-[54%] top-[15%] h-[16px] w-px rotate-[24deg] bg-[#ece7df]" />
+        <div className="absolute left-[36%] top-[24%] h-[14px] w-px rotate-[-38deg] bg-[#ece7df]" />
+        <div className="absolute left-[58%] top-[28%] h-[14px] w-px rotate-[36deg] bg-[#ece7df]" />
+        <div className="absolute left-[34%] top-[38%] h-[14px] w-px rotate-[-30deg] bg-[#ece7df]" />
+        <div className="absolute left-[60%] top-[44%] h-[14px] w-px rotate-[28deg] bg-[#ece7df]" />
+        <div className="absolute left-[36%] top-[54%] h-[12px] w-px rotate-[-32deg] bg-[#ece7df]" />
+        <div className="absolute left-[60%] top-[60%] h-[12px] w-px rotate-[24deg] bg-[#ece7df]" />
       </div>
 
-      <div className="flex h-[66px] w-[66px] items-center justify-center rounded-full border-[4px] border-[#f0ebe6] bg-transparent shadow-[0_8px_18px_rgba(0,0,0,0.10)] transition-transform duration-300 group-hover:scale-105 md:h-[78px] md:w-[78px]">
-        <div className="relative flex h-[50px] w-[50px] items-center justify-center rounded-full border-[2px] border-[#f0ebe6] text-[#f5f1eb] md:h-[60px] md:w-[60px]">
-          <span className="absolute left-[26%] top-[18%] font-serif text-[24px] italic md:text-[30px]">
+      {/* silver threads */}
+      <div className="absolute left-[14px] top-[100px] h-px w-[250px] rotate-[-10deg] bg-[#dfe4e7] shadow-[0_0_3px_rgba(255,255,255,0.85)] md:left-[18px] md:top-[122px] md:w-[305px]" />
+      <div className="absolute left-[18px] top-[118px] h-px w-[250px] bg-[#dfe4e7] shadow-[0_0_3px_rgba(255,255,255,0.85)] md:left-[22px] md:top-[143px] md:w-[305px]" />
+      <div className="absolute left-[14px] top-[136px] h-px w-[250px] rotate-[10deg] bg-[#dfe4e7] shadow-[0_0_3px_rgba(255,255,255,0.85)] md:left-[18px] md:top-[164px] md:w-[305px]" />
+
+      {/* monogram */}
+      <div className="absolute left-[48px] top-[88px] flex h-[62px] w-[62px] items-center justify-center rounded-full border-[4px] border-[#f1ece6] text-[#f3efe9] shadow-[0_10px_24px_rgba(0,0,0,0.10)] transition-transform duration-300 group-hover:scale-105 md:left-[58px] md:top-[107px] md:h-[76px] md:w-[76px]">
+        <div className="relative flex h-[48px] w-[48px] items-center justify-center rounded-full border-[2px] border-[#f1ece6] md:h-[58px] md:w-[58px]">
+          <span className="absolute left-[22%] top-[12%] font-serif text-[26px] italic md:text-[32px]">
             D
           </span>
-          <span className="absolute right-[22%] bottom-[12%] font-serif text-[24px] italic md:text-[30px]">
+          <span className="absolute right-[18%] bottom-[10%] font-serif text-[26px] italic md:text-[32px]">
             S
           </span>
         </div>

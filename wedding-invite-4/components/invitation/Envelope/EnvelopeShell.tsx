@@ -1,19 +1,21 @@
 export function EnvelopeShell() {
   return (
     <div className="relative h-full w-full">
-      <div className="absolute inset-0 rounded-[20px] bg-[#efe8f4]/70 shadow-[0_25px_45px_rgba(60,20,90,0.12)]" />
+      {/* left rectangular panel */}
+      <div className="absolute left-0 top-0 h-full w-[62%] rounded-[18px] bg-[linear-gradient(180deg,#8a49ab_0%,#6d3293_56%,#532174_100%)] shadow-[0_25px_55px_rgba(71,29,94,0.28)]" />
 
-      <div className="absolute right-[1.5%] top-0 h-full w-[14%] rounded-r-[8px] bg-[linear-gradient(180deg,rgba(255,255,255,0.7),rgba(255,255,255,0.18))]" />
+      {/* soft inner border on left panel */}
+      <div className="absolute left-[4.5%] top-[3.2%] h-[93.6%] w-[53%] rounded-[14px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.09),rgba(255,255,255,0.02))]" />
 
-      <div className="absolute left-0 top-0 h-full w-[66%] rounded-l-[14px] rounded-r-[18px] bg-[linear-gradient(180deg,#7e3da0_0%,#552579_55%,#4a1f6d_100%)] shadow-[0_18px_40px_rgba(64,22,91,0.28)]" />
-
-      <div className="absolute left-[4%] top-[3%] h-[94%] w-[58%] rounded-l-[12px] rounded-r-[16px] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.10),rgba(255,255,255,0.02))]" />
-
-      <div className="absolute left-[35%] top-0 h-full w-[56%] overflow-hidden">
-        <div className="absolute inset-y-0 left-0 w-full rounded-r-[999px] bg-[linear-gradient(180deg,#8d52af_0%,#6f3894_50%,#5a287f_100%)] shadow-[inset_0_0_20px_rgba(255,255,255,0.08)]" />
-        <div className="absolute inset-y-[3%] left-[6%] w-[86%] rounded-r-[999px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))]" />
-        <div className="absolute right-[10%] top-0 h-full w-[10%] bg-[linear-gradient(180deg,rgba(255,255,255,0.18),rgba(255,255,255,0.04))]" />
+      {/* right semicircle flap */}
+      <div className="absolute left-[37%] top-0 h-full w-[56%] overflow-hidden">
+        <div className="absolute inset-0 rounded-r-[999px] bg-[linear-gradient(180deg,#9a62ba_0%,#76409b_48%,#5b287e_100%)] shadow-[inset_0_0_20px_rgba(255,255,255,0.05)]" />
+        <div className="absolute left-[7%] top-[3%] h-[94%] w-[83%] rounded-r-[999px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))]" />
+        <div className="absolute right-[9%] top-0 h-full w-[12%] bg-[linear-gradient(180deg,rgba(255,255,255,0.15),rgba(255,255,255,0.03))]" />
       </div>
+
+      {/* pale vertical strip behind card edge */}
+      <div className="absolute right-[2%] top-0 h-full w-[15%] bg-[linear-gradient(180deg,rgba(255,255,255,0.55),rgba(255,255,255,0.16))]" />
     </div>
   );
 }
