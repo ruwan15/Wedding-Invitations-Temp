@@ -8,6 +8,18 @@ type InvitationCardProps = {
   onFullyOpened: () => void;
 };
 
+const heartColors = ["#ffb3c1", "#ffd1dc", "#ff6b8a", "#f7c6d0"];
+
+const fallingHearts = Array.from({ length: 14 }, (_, i) => ({
+  id: i,
+  left: `${Math.random() * 100}%`,
+  delay: Math.random() * 5,
+  duration: 6 + Math.random() * 5,
+  size: 10 + Math.random() * 12,
+  opacity: 0.25 + Math.random() * 0.35,
+  color: heartColors[i % heartColors.length],
+}));
+
 export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
   const [opened, setOpened] = useState(false);
   const [showLetter, setShowLetter] = useState(false);
@@ -29,6 +41,38 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
   return (
     <div className="relative mx-auto w-[350px] sm:w-[460px] md:w-[640px]">
       <div className="relative h-[430px] sm:h-[500px] md:h-[620px] [perspective:2200px]">
+        {/* falling hearts */}
+        <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
+          {fallingHearts.map((heart) => (
+            <motion.span
+              key={heart.id}
+              initial={{ y: -80, opacity: 0, scale: 0.8 }}
+              animate={{
+                y: ["0vh", "110vh"],
+                x: [0, 10, -10, 6, 0],
+                opacity: [0, heart.opacity, heart.opacity, 0],
+                rotate: [0, 18, -18, 8, 0],
+                scale: [0.8, 1.1, 0.9, 1.05, 1],
+              }}
+              transition={{
+                duration: heart.duration,
+                delay: heart.delay,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="absolute"
+              style={{
+                left: heart.left,
+                fontSize: `${heart.size}px`,
+                color: heart.color,
+                textShadow: "0 0 10px rgba(255, 170, 190, 0.6)",
+                filter: "drop-shadow(0 0 6px rgba(255, 170, 190, 0.45))",
+              }}
+            >
+              ♥
+            </motion.span>
+          ))}
+        </div>
         {/* top heading */}
         <AnimatePresence>
           {!opened && (
@@ -140,14 +184,17 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
               <div className="absolute inset-[4.5%] rounded-[17px] border border-[#e3c77e]/55 md:rounded-[24px]" />
 
               {/* corners */}
-              {["left-4 top-4", "right-4 top-4", "bottom-4 left-4", "bottom-4 right-4"].map(
-                (pos) => (
-                  <div
-                    key={pos}
-                    className={`absolute ${pos} h-8 w-8 rounded-[10px] border border-[#d9bd71]/55 md:h-10 md:w-10 md:rounded-[12px]`}
-                  />
-                )
-              )}
+              {[
+                "left-4 top-4",
+                "right-4 top-4",
+                "bottom-4 left-4",
+                "bottom-4 right-4",
+              ].map((pos) => (
+                <div
+                  key={pos}
+                  className={`absolute ${pos} h-8 w-8 rounded-[10px] border border-[#d9bd71]/55 md:h-10 md:w-10 md:rounded-[12px]`}
+                />
+              ))}
 
               {/* top gold flap */}
               <motion.div
@@ -178,7 +225,7 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
                 <div
                   className="absolute inset-0"
                   style={{
-                    clipPath: "polygon(0 0, 100% 0, 50% 100%)",
+                    clipPath: "polygon(0 0, 100% 0, 47% 100%)",
                     background:
                       "linear-gradient(180deg,#d9b42e 0%,#c99918 72%,#b8860f 100%)",
                     backfaceVisibility: "hidden",
@@ -188,7 +235,7 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
                 <div
                   className="absolute inset-0 opacity-55"
                   style={{
-                    clipPath: "polygon(0 0, 100% 0, 50% 100%)",
+                    clipPath: "polygon(0 0, 100% 0, 47% 100%)",
                     background:
                       "linear-gradient(135deg,rgba(255,255,255,0.32),rgba(255,255,255,0.04) 46%,rgba(90,48,0,0.14))",
                   }}
@@ -204,9 +251,10 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
               <div
                 className="absolute inset-0 z-30"
                 style={{
-                  clipPath: "polygon(0 34%, 50% 72%, 0 100%)",
+                  clipPath:
+                    "polygon(0 30%, 45% 55%, 100% 1%, 100% 95%, 0 100%)",
                   background:
-                    "linear-gradient(135deg,rgba(250,237,213,0.98) 0%,rgba(239,219,188,0.98) 100%)",
+                    "linear-gradient(135deg,rgba(255, 164, 6, 0.7) 0%,rgba(239,219,188,0.98) 100%)",
                 }}
               />
 
@@ -214,9 +262,9 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
               <div
                 className="absolute inset-0 z-30"
                 style={{
-                  clipPath: "polygon(100% 34%, 50% 72%, 100% 100%)",
+                  clipPath: "polygon(100% 36%, 50% 74%, 100% 100%)",
                   background:
-                    "linear-gradient(225deg,rgba(255,246,229,0.98) 0%,rgba(242,226,198,0.98) 100%)",
+                    "linear-gradient(135deg,rgba(255, 164, 6, 0.7), rgba(239,219,188,0.98) 0%, 100%)",
                 }}
               />
 
@@ -225,9 +273,9 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
                 className="absolute inset-0 z-31"
                 style={{
                   clipPath:
-                    "polygon(0 34%, 50% 72%, 100% 34%, 100% 100%, 0 100%)",
+                    "polygon(0 1%, 50% 55%, 100% 100%, 100% 100%, 0 100%)",
                   background:
-                    "linear-gradient(180deg,rgba(255,246,230,0.70) 0%,rgba(246,229,198,0.98) 54%,rgba(239,215,177,0.98) 100%)",
+                    "linear-gradient(180deg,rgba(255, 164, 6, 0.7) 0%,rgba(253, 209, 126, 0.98) 54%,rgba(239,215,177,0.98) 100%)",
                 }}
               />
 
@@ -236,42 +284,57 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
                 className="absolute inset-0 z-[32] opacity-45"
                 style={{
                   background:
-                    "linear-gradient(135deg,rgba(255,255,255,0.34) 0%,rgba(255,255,255,0.08) 34%,rgba(255,255,255,0) 55%)",
+                    "linear-gradient(135deg,rgba(255,255,255,0.34) 0%,rgba(255,255,255,0.08) 28%,rgba(255,255,255,0) 55%)",
+                }}
+              />
+
+              <motion.div
+                className="pointer-events-none absolute inset-0 z-[33] opacity-60"
+                animate={{ x: ["-120%", "120%"] }}
+                transition={{
+                  duration: 2.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  repeatDelay: 1.2,
+                }}
+                style={{
+                  background:
+                    "linear-gradient(115deg, transparent 0%, transparent 42%, rgba(255,255,255,0.42) 50%, transparent 58%, transparent 100%)",
                 }}
               />
 
               {/* front names */}
-<AnimatePresence>
-  {!opened && (
-    <motion.div
-      key="front-text"
-      initial={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 8 }}
-      transition={{ duration: 0.22 }}
-      className="absolute inset-x-0 bottom-[17%] z-40 px-8 text-center md:bottom-[18%]"
-    >
-      <div className="mx-auto flex max-w-[86%] items-center justify-center gap-3 overflow-hidden md:gap-6">
-        <h2 className="min-w-0 truncate font-serif text-[24px] uppercase tracking-[0.12em] text-[#8d2438] sm:text-[32px] md:text-[43px]">
-          {inviteData.groom.toUpperCase()}
-        </h2>
+              <AnimatePresence>
+                {!opened && (
+                  <motion.div
+                    key="front-text"
+                    initial={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.22 }}
+                    className="absolute inset-x-0 bottom-[9%] z-40 px-8 text-center sm:bottom-[8%] md:bottom-[3%]"
+                  >
+                    <div className="mx-auto flex flex-wrap items-center justify-center gap-3 md:gap-6">
+                      <h2 className="min-w-0 font-serif uppercase tracking-[0.12em] text-[#8d2438] text-[clamp(18px,4vw,43px)] text-center">
+                        {inviteData.groom.toUpperCase()}
+                      </h2>
 
-        <span className="shrink-0 font-serif text-2xl italic text-[#8d2438] sm:text-3xl md:text-4xl">
-          &
-        </span>
+                      <span className="shrink-0 font-serif italic text-[#8d2438] text-[clamp(18px,3vw,36px)]">
+                        &
+                      </span>
 
-        <h2 className="min-w-0 truncate font-serif text-[24px] uppercase tracking-[0.12em] text-[#8d2438] sm:text-[32px] md:text-[43px]">
-          {inviteData.bride.toUpperCase()}
-        </h2>
-      </div>
+                      <h2 className="min-w-0 font-serif uppercase tracking-[0.12em] text-[#8d2438] text-[clamp(18px,4vw,43px)] text-center">
+                        {inviteData.bride.toUpperCase()}
+                      </h2>
+                    </div>
 
-      <div className="mt-4 flex items-center justify-center gap-4 text-[#c99e2b] md:mt-6">
-        <span className="h-px w-9 bg-[#d7b56d]/70 md:w-14" />
-        <span className="text-base">✦</span>
-        <span className="h-px w-9 bg-[#d7b56d]/70 md:w-14" />
-      </div>
-    </motion.div>
-  )}
-</AnimatePresence>
+                    <div className="mt-4 flex items-center justify-center gap-4 text-[#c99e2b] md:mt-6">
+                      <span className="h-px w-9 bg-[#d7b56d]/70 md:w-14" />
+                      <span className="text-base">✦</span>
+                      <span className="h-px w-9 bg-[#d7b56d]/70 md:w-14" />
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               {/* seal */}
               <AnimatePresence>
@@ -284,13 +347,24 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
                     onClick={handleOpen}
                     className="absolute left-1/2 top-[48%] z-50 flex h-[68px] w-[68px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#b94252]/40 bg-[#94172f] text-white shadow-[0_16px_30px_rgba(0,0,0,0.34),inset_0_3px_12px_rgba(255,255,255,0.18)] md:h-[86px] md:w-[86px]"
                   >
-<motion.span
-  animate={{ scale: [1, 1.05, 1, 1.03, 1] }}
-  transition={{ duration: 1.6, repeat: Infinity }}
-  className="whitespace-nowrap font-serif text-[18px] font-semibold tracking-[0.08em] md:text-[26px]"
->
-  V ✦ P
-</motion.span>
+                    <motion.span
+                      animate={{ scale: [1, 1.05, 1, 1.03, 1] }}
+                      transition={{ duration: 1.6, repeat: Infinity }}
+                      className="whitespace-nowrap font-serif text-[14px] font-semibold tracking-[0.05em] md:text-[20px]"
+                    >
+                      V ✦ P
+                    </motion.span>
+                    <motion.span
+                      animate={{ y: [0, -10, 0], opacity: [0.6, 1, 0.6] }}
+                      transition={{
+                        duration: 1.2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className="pointer-events-none absolute left-[78%] top-[58%] text-3xl drop-shadow-[0_0_10px_rgba(255,215,120,0.9)] md:left-[82%] md:top-[55%] md:text-4xl"
+                    >
+                      👆
+                    </motion.span>
                   </motion.button>
                 )}
               </AnimatePresence>
