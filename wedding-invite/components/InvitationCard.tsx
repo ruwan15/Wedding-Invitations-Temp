@@ -31,11 +31,11 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
 
     setTimeout(() => {
       setShowLetter(true);
-    }, 180);
+    }, 250);
 
     setTimeout(() => {
       onFullyOpened();
-    }, 2300);
+    }, 2000);
   };
 
   return (
@@ -109,49 +109,69 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
         <AnimatePresence>
           {showLetter && (
             <motion.div
-              initial={{ y: 205, opacity: 0, scale: 0.98 }}
-              animate={{ y: 40, opacity: 1, scale: 1 }}
+initial={{ y: 260, opacity: 0, scale: 0.96 }}
+animate={{ y: -120, opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{
                 duration: 1.35,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="absolute left-1/2 top-[21%] z-10 w-[77%] -translate-x-1/2"
+className="absolute left-1/2 top-[21%] z-30 w-[77%] -translate-x-1/2"
             >
               <div className="overflow-hidden rounded-[30px] border border-[#eadfc8] bg-[#f9f2e7] shadow-[0_24px_70px_rgba(0,0,0,0.28)]">
                 <div className="relative px-5 pb-8 pt-8 md:px-8 md:pb-10 md:pt-10">
                   <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.42),rgba(255,255,255,0.05))]" />
 
                   <div className="relative z-10">
-                    <div className="mx-auto mb-5 flex h-10 w-10 items-center justify-center rounded-full border border-[#d8b76e]/45 text-[10px] tracking-[0.22em] text-[#a37a3c]">
-                      VP
-                    </div>
+                    <p className="text-center text-[10px] uppercase tracking-[0.32em] text-[#b28a4d] md:text-[12px]">
+  Together with their families
+</p>
 
-                    <p className="text-center text-[9px] uppercase tracking-[0.28em] text-[#b28a4d] md:text-[11px]">
-                      Together with their families
-                    </p>
+<p className="mt-4 text-center text-[11px] text-[#8a6a4a] md:text-[13px]">
+  Bride, the loving daughter of
+</p>
 
-                    <div className="my-5 flex items-center justify-center gap-3 text-[#c79b4f]">
-                      <span className="h-px w-8 bg-[#d8b76e]/60" />
-                      <span className="text-sm">✦</span>
-                      <span className="h-px w-8 bg-[#d8b76e]/60" />
-                    </div>
+<p className="text-center text-[11px] font-semibold text-[#7a2a3a] md:text-[13px]">
+  T H ANUSHA SHIRANTHI (Mother) and G DAYAWANSA (Father)
+</p>
 
-                    <h2 className="text-center text-[34px] tracking-[0.14em] text-[#8a2940] sm:text-[42px] md:text-[60px]">
-                      {inviteData.groom.toUpperCase()}
-                    </h2>
+<p className="mt-4 text-center text-[11px] text-[#8a6a4a] md:text-[13px]">
+  Groom, the loving son of
+</p>
 
-                    <p className="mt-2 text-center text-xl italic text-[#b07a6c] md:text-3xl">
-                      &
-                    </p>
+<p className="text-center text-[11px] font-semibold text-[#7a2a3a] md:text-[13px]">
+  M HELAN DAMMIKA FERNANDO (Mother) and W A NELSON MERIL FERNANDO (Father)
+</p>
 
-                    <h2 className="mt-2 text-center text-[34px] tracking-[0.14em] text-[#8a2940] sm:text-[42px] md:text-[60px]">
-                      {inviteData.bride.toUpperCase()}
-                    </h2>
+<div className="my-5 flex items-center justify-center gap-3 text-[#c79b4f]">
+  <span className="h-px w-10 bg-[#d8b76e]/60" />
+  <span className="text-sm">✦</span>
+  <span className="h-px w-10 bg-[#d8b76e]/60" />
+</div>
 
-                    <p className="mt-5 text-center text-[10px] uppercase tracking-[0.24em] text-[#b28a4d] md:text-xs">
-                      {inviteData.date} · {inviteData.time}
-                    </p>
+<h2 className="text-center text-[32px] tracking-[0.14em] text-[#8a2940] sm:text-[42px] md:text-[60px]">
+  {inviteData.groom.toUpperCase()}
+</h2>
+
+<p className="mt-2 text-center text-lg italic text-[#b07a6c] md:text-2xl">
+  &
+</p>
+
+<h2 className="mt-2 text-center text-[32px] tracking-[0.14em] text-[#8a2940] sm:text-[42px] md:text-[60px]">
+  {inviteData.bride.toUpperCase()}
+</h2>
+
+<p className="mt-5 text-center text-[11px] uppercase tracking-[0.26em] text-[#b28a4d] md:text-xs">
+  Invite you to witness a blessed
+</p>
+
+<p className="text-center text-[11px] text-[#8a6a4a] md:text-[13px]">
+  Christian marriage ceremony filled
+</p>
+
+<p className="mt-3 text-center text-[11px] uppercase tracking-[0.26em] text-[#b28a4d] md:text-xs">
+  {inviteData.date} · {inviteData.time}
+</p>
                   </div>
                 </div>
               </div>
@@ -161,9 +181,12 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
 
         {/* envelope */}
         <motion.div
-          animate={!opened ? { y: [0, -4, 0] } : { y: 0 }}
+          animate={
+            !opened ? { y: [0, -4, 0], opacity: 1 } : { y: 20, opacity: 0 }
+          }
           transition={{
-            duration: 4.5,
+            duration: opened ? 0.8 : 4.5,
+            delay: opened ? 0.25 : 0,
             repeat: !opened ? Infinity : 0,
             ease: "easeInOut",
           }}
@@ -202,8 +225,9 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
                 animate={
                   opened
                     ? {
-                        rotateX: 178,
-                        y: -6,
+                        rotateX: 180,
+                        y: -105,
+                        scaleY: 1.05,
                       }
                     : {
                         rotateX: 0,
@@ -216,11 +240,11 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 style={{
-                  transformOrigin: "top center",
+                  transformOrigin: "bottom center",
                   transformStyle: "preserve-3d",
-                  zIndex: opened ? 5 : 42,
+                  zIndex: opened ? 60 : 42,
                 }}
-                className="absolute left-0 top-0 h-[50%] w-full"
+                className="absolute left-0 top-0 z-[70] h-[50%] w-full overflow-visible"
               >
                 <div
                   className="absolute inset-0"
@@ -289,7 +313,7 @@ export default function InvitationCard({ onFullyOpened }: InvitationCardProps) {
               />
 
               <motion.div
-                className="pointer-events-none absolute inset-0 z-[33] opacity-60"
+                className="pointer-events-none absolute inset-0 z-[44] overflow-hidden rounded-[25px] opacity-70 md:rounded-[34px]"
                 animate={{ x: ["-120%", "120%"] }}
                 transition={{
                   duration: 2.8,
