@@ -27,13 +27,13 @@ export default function Hero() {
 
           <div className="relative z-10 flex min-h-screen items-center justify-center px-6 text-center">
             <div>
-              <p className="mb-4 text-xs uppercase tracking-[0.35em] text-[#f3d9b1]">
+              {/* <p className="mb-4 text-xs uppercase tracking-[0.35em] text-[#f3d9b1]">
                 A Wedding Invitation
               </p>
 
               <p className="mb-8 text-sm tracking-[0.2em] text-[#f6dfc0]/80">
                 Unveil the moment
-              </p>
+              </p> */}
 
               <InvitationCard onFullyOpened={() => setIsOpened(true)} />
             </div>
