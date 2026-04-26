@@ -3,12 +3,11 @@
 import { useState } from "react";
 import FallingPetals from "./FallingPetals";
 import InvitationCard from "./InvitationCard";
-import OpenedHero from "./OpenedHero";
 import MusicButton from "./MusicButton";
-import FlipCardsSection from "./FlipCardsSection";
 import LoveQuoteSection from "./LoveQuoteSection";
 import { changa, kaushan } from "@/app/fonts";
 import FallingHearts from "./FallingHearts";
+import EngagementSections from "./EngagementSections";
 
 export default function Hero() {
   const [isOpened, setIsOpened] = useState(false);
@@ -36,17 +35,15 @@ export default function Hero() {
             <InvitationCard onOpen={() => setIsOpened(true)} />
           </>
         ) : (
-<div className="relative w-full min-h-screen">
-  {/* <FallingHearts /> */}
-        <FallingPetals />
+          <div className="relative w-full min-h-screen">
+            {/* <FallingHearts /> */}
+            <FallingPetals />
 
-
-  <div className="relative z-10">
-    <OpenedHero />
-    <FlipCardsSection />
-    <LoveQuoteSection />
-  </div>
-</div>
+            <div className="relative z-10">
+              <EngagementSections />
+              <LoveQuoteSection />
+            </div>
+          </div>
         )}
       </section>
 
