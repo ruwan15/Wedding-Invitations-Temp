@@ -78,6 +78,54 @@ body {
   }
 }
 
+@keyframes seal-heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  14% {
+    transform: scale(1.12);
+  }
+
+  28% {
+    transform: scale(1);
+  }
+
+  42% {
+    transform: scale(1.08);
+  }
+
+  70% {
+    transform: scale(1);
+  }
+}
+
+.animate-seal-heartbeat {
+  animation: seal-heartbeat 1.35s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes pointerMove {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translateY(10px) scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.7;
+  }
+}
+
+.animate-pointer {
+  animation: pointerMove 1.2s ease-in-out infinite;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -92,7 +140,27 @@ body {
 .animate-fadeIn {
   animation: fadeIn 1s ease forwards;
 }
+@keyframes heart-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
 
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) translateX(40px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-heart-fall {
+  animation-name: heart-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
 @keyframes float {
   0% {
     transform: translateY(0) rotate(0deg);

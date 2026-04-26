@@ -2,50 +2,61 @@
 
 import { useEffect, useState } from "react";
 
-type Petal = {
+type Item = {
   id: number;
-  left: string;
-  top: string;
-  delay: string;
-  duration: string;
+  left: number;
   size: number;
-  opacity: number;
+  duration: number;
+  delay: number;
 };
 
 export default function FallingPetals() {
-  const [petals, setPetals] = useState<Petal[]>([]);
+  const [items, setItems] = useState<Item[]>([]);
 
   useEffect(() => {
-    const generated = Array.from({ length: 18 }, (_, i) => ({
+    const generated = Array.from({ length: 25 }).map((_, i) => ({
       id: i,
-      left: `${Math.random() * 100}%`,
-      top: `${Math.random() * 100}%`,
-      delay: `${Math.random() * 8}s`,
-      duration: `${12 + Math.random() * 8}s`,
-      size: 8 + Math.random() * 18,
-      opacity: 0.12 + Math.random() * 0.18,
+      left: Math.random() * 100,
+      size: Math.random() * 10 + 12,
+      duration: Math.random() * 6 + 6,
+      delay: Math.random() * 5,
     }));
 
-    setPetals(generated);
+    setItems(generated);
   }, []);
 
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      {petals.map((petal) => (
+    <div className="pointer-events-none fixed inset-0 z-990 overflow-hidden">
+      {items.map((item) => (
         <span
-          key={petal.id}
-          className="absolute rounded-full bg-[#d89a79] blur-[1px] animate-float"
+          key={item.id}
+          className="absolute text-red-500/80"
           style={{
-            left: petal.left,
-            top: petal.top,
-            width: `${petal.size}px`,
-            height: `${petal.size * 0.7}px`,
-            opacity: petal.opacity,
-            animationDelay: petal.delay,
-            animationDuration: petal.duration,
+            left: `${item.left}%`,
+            fontSize: `${item.size}px`,
+            animation: `fall ${item.duration}s linear infinite`,
+            animationDelay: `${item.delay}s`,
           }}
-        />
+        >
+          ❤️
+        </span>
       ))}
+
+      <style jsx>{`
+        @keyframes fall {
+          0% {
+            transform: translateY(-10vh) translateX(0);
+            opacity: 0;
+          }
+          10% {
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(110vh) translateX(30px);
+            opacity: 0;
+          }
+        }
+      `}</style>
     </div>
   );
 }
