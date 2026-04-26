@@ -4,7 +4,6 @@ import { useState } from "react";
 import FallingPetals from "./FallingPetals";
 import InvitationCard from "./InvitationCard";
 import MusicButton from "./MusicButton";
-import LoveQuoteSection from "./LoveQuoteSection";
 import { changa, kaushan } from "@/app/fonts";
 import FallingHearts from "./FallingHearts";
 import EngagementSections from "./EngagementSections";
