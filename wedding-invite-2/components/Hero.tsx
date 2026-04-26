@@ -7,6 +7,7 @@ import MusicButton from "./MusicButton";
 import { changa, kaushan } from "@/app/fonts";
 import FallingHearts from "./FallingHearts";
 import EngagementSections from "./EngagementSections";
+import EngagementPage from "./engagement/EngagementPage";
 
 export default function Hero() {
   const [isOpened, setIsOpened] = useState(false);
@@ -38,10 +39,7 @@ export default function Hero() {
             {/* <FallingHearts /> */}
             <FallingPetals />
 
-            <div className="relative z-10">
-              <EngagementSections />
-              <LoveQuoteSection />
-            </div>
+            <EngagementPage />
           </div>
         )}
       </section>
