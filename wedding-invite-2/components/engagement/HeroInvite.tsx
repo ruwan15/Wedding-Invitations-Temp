@@ -6,16 +6,19 @@ import { kaushan } from "@/app/fonts";
 export default function HeroInvite() {
   return (
     <section className="pt-[110px] pb-20 px-4 bg-[#eef5ef] flex justify-center">
-      <div className="max-w-[600px] w-full border border-[#2f6b3b] p-[6px] shadow-xl">
-        
-        <div className="border border-[#2f6b3b] text-center px-6 py-10 bg-[#f7fbf7]">
-
+<div className="max-w-[600px] w-full p-[6px] shadow-xl bg-gradient-to-br from-[#d6e4d8] via-[#2f6b3b]/40 to-[#d6e4d8] rounded-[6px]">
+<div className="border border-[#A98B4B] rounded-[4px] p-[4px]">
+  <div className="border border-[#A98B4B]/70 rounded-[2px]">
+    <div
+      className="border border-[#A98B4B]/90 text-center px-6 py-10 
+      bg-[url('/bg-invite.jpg')] bg-cover bg-center bg-no-repeat"
+    >
           <div className="relative h-[250px] w-full mb-6">
             <Image
-              src="/couple-cartoon.png"
+              src="/couple-cartoons.png"
               alt="Couple"
               fill
-              className="object-contain opacity-70"
+              className="object-contain"
             />
           </div>
 
@@ -44,8 +47,9 @@ export default function HeroInvite() {
           <p className="mt-2 text-sm tracking-[0.25em] text-[#5c6a5f]">
             10:00 AM
           </p>
-
         </div>
+      </div>
+              </div>
       </div>
     </section>
   );
