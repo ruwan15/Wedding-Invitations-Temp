@@ -6,26 +6,25 @@ import InvitationCard from "./InvitationCard";
 import MusicButton from "./MusicButton";
 import { changa, kaushan } from "@/app/fonts";
 import FallingHearts from "./FallingHearts";
-import EngagementSections from "./EngagementSections";
 import EngagementPage from "./engagement/EngagementPage";
 
 export default function Hero() {
   const [isOpened, setIsOpened] = useState(false);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f4eee3]">
+    <main className="relative min-h-screen overflow-hidden bg-[#eef5ef]">
       <FallingPetals />
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(210,140,95,0.14),transparent_60%)]" />
 
-      <section className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center">
+      <section className="relative z-10 flex min-h-screen flex-col items-center justify-center text-center">
         {!isOpened ? (
           <>
             <div className="mb-10">
               <h1
                 className={`${kaushan.className} whitespace-nowrap text-[34px] tracking-[0.18em] text-[#c78663] sm:text-[52px] md:text-[68px]`}
               >
-                Hashimi & Zerlin
+                Dilki & Nimesh
               </h1>
               <p className="mt-3 text-xs font-semibold tracking-[0.4em] text-[#a65c3c] sm:text-sm">
                 23 MAY 2026
@@ -38,7 +37,6 @@ export default function Hero() {
           <div className="relative w-full min-h-screen">
             {/* <FallingHearts /> */}
             <FallingPetals />
-
             <EngagementPage />
           </div>
         )}

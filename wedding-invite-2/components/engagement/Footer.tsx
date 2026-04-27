@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="bg-[#0f1f17] text-center py-20 text-[#a7b79c]">
       
       <div className={`${kaushan.className} text-3xl`}>
-        kasun & Hiruni
+        Dilki & Nimesh
       </div>
 
       <p className="mt-5 text-xs tracking-[0.4em]">

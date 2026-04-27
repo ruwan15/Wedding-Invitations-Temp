@@ -1,4 +1,3 @@
-// components/engagement/EngagementPage.tsx
 "use client";
 
 import Header from "./Header";
@@ -12,15 +11,15 @@ import Footer from "./Footer";
 
 export default function EngagementPage() {
   return (
-    <main className="bg-[#eef5ef] text-[#17251b]">
+    <main className=" text-[#17251b]">
       <Header />
       <HeroInvite />
-      <OurStory />
-      <Countdown />
+       <OurStory />
+      {/*<Countdown />
       <EventDetails />
       <Timeline />
       <RSVP />
-      <Footer />
+      <Footer /> */}
     </main>
   );
 }
