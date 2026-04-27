@@ -43,17 +43,18 @@ function Header() {
 
 function HeroInvite() {
   return (
-    <section className="min-h-screen bg-[radial-gradient(circle_at_top_left,#c9dec7,transparent_40%),radial-gradient(circle_at_bottom_right,#b7d5bd,transparent_35%)] px-4 pb-20 pt-28">
+    <section className="min-h-screen bg-red-500 px-4 pb-20 pt-28">
       <div className="mx-auto max-w-[700px] border border-[#275b32] bg-[#f7fbf7]/80 p-3 shadow-2xl">
         <div className="border border-[#275b32] px-6 py-10 text-center sm:px-12">
-          <div className="relative mx-auto mb-8 h-[240px] w-full overflow-hidden">
-            <Image
-              src="/couple-cartoon.png"
-              alt="Couple"
-              fill
-              className="object-contain opacity-70"
-            />
-          </div>
+<div className="relative mx-auto mb-8 h-[240px] w-full overflow-hidden">
+  <Image
+    src="/couple-cartoon.png"
+    alt="Couple"
+    fill
+    className="object-contain contrast-125 saturate-125 brightness-105"
+    priority
+  />
+</div>
 
           <p className="mb-4 text-xs font-semibold tracking-[0.35em] text-[#2f6b3b]">
             ENGAGEMENT CELEBRATION
