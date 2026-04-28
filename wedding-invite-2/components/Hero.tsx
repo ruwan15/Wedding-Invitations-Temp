@@ -5,7 +5,6 @@ import FallingPetals from "./FallingPetals";
 import InvitationCard from "./InvitationCard";
 import MusicButton from "./MusicButton";
 import { changa, kaushan } from "@/app/fonts";
-import FallingHearts from "./FallingHearts";
 import EngagementPage from "./engagement/EngagementPage";
 
 export default function Hero() {
@@ -13,13 +12,14 @@ export default function Hero() {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#eef5ef]">
-      <FallingPetals />
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(210,140,95,0.14),transparent_60%)]" />
 
       <section className="relative z-10 flex min-h-screen flex-col items-center justify-center text-center">
         {!isOpened ? (
           <>
+      <FallingPetals />
+
             <div className="mb-10">
               <h1
                 className={`${kaushan.className} whitespace-nowrap text-[34px] tracking-[0.18em] text-[#c78663] sm:text-[52px] md:text-[68px]`}
@@ -35,8 +35,6 @@ export default function Hero() {
           </>
         ) : (
           <div className="relative w-full min-h-screen">
-            {/* <FallingHearts /> */}
-            <FallingPetals />
             <EngagementPage />
           </div>
         )}
