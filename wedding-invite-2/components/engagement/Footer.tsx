@@ -46,14 +46,16 @@ export default function Footer() {
 
       <div className="relative mx-auto flex min-h-[720px] max-w-[1600px] flex-col items-center justify-center px-6 py-20">
         {/* Badge */}
-        <motion.div
-          animate={{ y: [0, -3, 0] }}
-          transition={{ duration: 2.5, repeat: Infinity }}
-          className="inline-flex items-center gap-2 rounded-full border border-[#a97818] bg-[#2a120d]/40 px-6 py-2 text-xs uppercase tracking-[0.28em] text-[#d1a326]"
-        >
-          <Sparkles className="h-3.5 w-3.5" />
-          Thank You For Your Blessings
-        </motion.div>
+<motion.div
+  animate={{ y: [0, -3, 0] }}
+  transition={{ duration: 2.5, repeat: Infinity }}
+  className="inline-flex items-center gap-2 whitespace-nowrap overflow-hidden text-ellipsis rounded-full border border-[#a97818] bg-[#2a120d]/40 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-[#d1a326] md:px-6 md:text-xs md:tracking-[0.28em]"
+>
+  <Sparkles className="h-3.5 w-3.5 shrink-0" />
+  <span className="truncate">
+    Thank You For Your Blessings
+  </span>
+</motion.div>
 
         {/* Initials */}
         <motion.h2
@@ -80,18 +82,6 @@ export default function Footer() {
           We look forward to sharing our joy and celebrating our holy union
           surrounded by the people we love most.
         </p>
-
-        {/* Location */}
-        <motion.div
-          animate={{ y: [0, -4, 0] }}
-          transition={{ duration: 2.5, repeat: Infinity }}
-          className="mt-8"
-        >
-          <div className="inline-flex items-center gap-3 rounded-full border border-[#a97818] bg-[#2a120d]/40 px-6 py-3 text-sm uppercase tracking-[0.22em] text-[#d1a326]">
-            <MapPin className="h-4 w-4" />
-            St. Joseph&apos;s Church - Gonawila
-          </div>
-        </motion.div>
 
         {/* Divider */}
         <div className="my-14 h-px w-full max-w-6xl bg-[#8b6417]/25" />

@@ -61,23 +61,19 @@ export default function Timeline() {
           >
             ✧ THE BIG DAY
           </motion.div>
-                  {/* Title */}
-          <h2
-            className="mt-4 text-[46px] leading-[0.95] text-[#1f4d2e] sm:text-[60px] md:text-[76px] lg:text-[92px] xl:text-[110px]"
-            style={{ fontFamily: "Georgia, serif" }}
-          >
-            Our <span className=" italic">Gallery</span>
-          </h2>
-                    <div className="mt-4 flex items-center justify-center gap-4 text-[#e0b84f]">
+          {/* Title */}
+<h2
+  className="mt-4 whitespace-nowrap text-[32px] sm:text-[48px] md:text-[76px] lg:text-[92px] xl:text-[110px] font-serif"
+>
+  Wedding <span className="italic">Ceremony</span>
+</h2>
+          <div className="mt-4 flex items-center justify-center gap-4 text-[#e0b84f]">
             <div className="h-[1px] w-10 bg-[#e0b84f]" />
             ♥
             <div className="h-[1px] w-10 bg-[#e0b84f]" />
           </div>
         </motion.div>
 
-
-
-        
         <div className="relative mx-auto mt-16 max-w-[900px] md:mt-20">
           {/* desktop center line */}
           <div className="absolute left-1/2 top-0 hidden h-full w-[2px] -translate-x-1/2 bg-[#8b6417]/40 md:block" />

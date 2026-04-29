@@ -111,12 +111,18 @@ export default function GallerySection() {
             ✧ WITHOUT WORDS
           </motion.div>
 
-          <h2
-            className="mt-5 text-[46px] leading-[0.95] text-[#1f4d2e] sm:text-[60px] md:text-[76px] lg:text-[92px] xl:text-[110px]"
-            style={{ fontFamily: "Georgia, serif" }}
-          >
-            Our <span className=" italic">Gallery</span>
-          </h2>
+<h2
+  className="mt-5 text-[46px] leading-[0.95] sm:text-[60px] md:text-[76px] lg:text-[92px] xl:text-[110px] font-serif"
+  style={{
+    textShadow: `
+      0 0 4px rgba(212,163,36,0.2),
+      0 0 10px rgba(212,163,36,0.12)
+    `,
+  }}
+>
+  <span className="text-[#c8961a]">Our </span>
+  <span className="italic text-[#5a0a0a]">Gallery</span>
+</h2>
 
           <div className="mt-4 flex items-center justify-center gap-4 text-[#e0b84f]">
             <div className="h-[1px] w-10 bg-[#e0b84f]" />
