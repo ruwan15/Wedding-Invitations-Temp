@@ -126,10 +126,7 @@ export default function GallerySection() {
         </motion.div>
 
         {/* All-screen auto slider */}
-        <div
-          ref={trackRef}
-          className="scrollbar-hide overflow-x-auto"
-        >
+        <div ref={trackRef} className="scrollbar-hide overflow-x-auto">
           <div className="flex w-max items-start gap-5 px-1 pb-4 sm:gap-6 lg:gap-8">
             {duplicatedImages.map((image, index) => {
               const isTall = index % 2 === 0;

@@ -11,14 +11,13 @@ export default function Hero() {
   const [isOpened, setIsOpened] = useState(false);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#eef5ef]">
+    <main className="relative min-h-screen overflow-hidden bg-white">
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(210,140,95,0.14),transparent_60%)]" />
 
       <section className="relative z-10 flex min-h-screen flex-col items-center justify-center text-center">
         {!isOpened ? (
           <>
-      <FallingPetals />
 
             <div className="mb-10">
               <h1

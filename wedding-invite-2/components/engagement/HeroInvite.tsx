@@ -12,10 +12,9 @@ import FallingPetals from "../FallingPetals";
 export default function HeroInvite() {
   return (
     <section className="pt-[110px] pb-20 flex justify-center px-4 bg-[url('/bg-outdoor.jpg')] bg-cover bg-center bg-no-repeat">
-                  <FallingPetals />
       
       {/* ✅ Background fade layer */}
-      <div className="absolute inset-0 bg-[#2f6b3b]/30"></div>
+      <div className="absolute inset-0 "></div>
 
       {/* ✅ Your content stays sharp */}
       <div className="relative z-10 w-full flex justify-center">

@@ -38,7 +38,7 @@ export default function FallingPetals() {
             animationDelay: `${item.delay}s`,
           }}
         >
-          ❤️
+          ♥️
         </span>
       ))}
 

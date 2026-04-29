@@ -9,11 +9,15 @@ import Timeline from "./Timeline";
 import RSVP from "./RSVP";
 import Footer from "./Footer";
 import GallerySection from "../GallerySection";
+import FallingPetals from "../FallingPetals";
 
 export default function EngagementPage() {
   return (
-    <main className=" text-[#17251b]">
-      <Header />
+    <>
+          <Header />
+    <main className="bg-white text-[#17251b]">
+            <FallingPetals/>
+
       <HeroInvite />
        {/* <OurStory /> */}
        <GallerySection />
@@ -23,5 +27,7 @@ export default function EngagementPage() {
       <RSVP />
       <Footer />
     </main>
+    </>
+
   );
 }
