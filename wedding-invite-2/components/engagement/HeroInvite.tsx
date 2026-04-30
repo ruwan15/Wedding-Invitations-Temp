@@ -1,18 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { cuprum } from "@/app/fonts";
 import { kaushan } from "@/app/fonts";
-import { boogaloo } from "@/app/fonts";
-import { arimo } from "@/app/fonts";
-import { racing } from "@/app/fonts";
+import { playfair } from "@/app/fonts";
 import { inter } from "@/app/fonts";
-import FallingPetals from "../FallingPetals";
 
 export default function HeroInvite() {
   return (
     <section className="pt-[110px] pb-20 flex justify-center px-4 bg-[url('/bg-outdoor.jpg')] bg-cover bg-center bg-no-repeat">
-      
       {/* ✅ Background fade layer */}
       <div className="absolute inset-0 "></div>
 
@@ -26,9 +21,9 @@ export default function HeroInvite() {
 bg-[url('/bg-invite.jpg')] bg-cover bg-center bg-no-repeat"
               >
                 <p
-                  className={`${kaushan.className} text-[15px] font-semibold tracking-[0.1em] text-[#1f4d2e]`}
+                  className={`${kaushan.className} text-[15px] font-semibold tracking-[0.1em] text-[#5a0a0a]`}
                 >
-                  <span className="text-[22px] font-bold tracking-[0.15em]">
+                  <span className="text-[22px] font-bold tracking-[0.15em] text-[#5a0a0a]">
                     WEDDING{" "}
                   </span>
                   INVITATION
@@ -42,17 +37,19 @@ bg-[url('/bg-invite.jpg')] bg-cover bg-center bg-no-repeat"
                   />
                 </div>
 
-                <h1 className="font-serif text-[24px] sm:text-[40px] tracking-[0.15em] flex items-center justify-center gap-4 text-[#1f4d2e]">
-                  <span>NIMESH</span>
+<h1
+  className={`${playfair.className} text-[24px] sm:text-[40px] tracking-[0.12em] flex items-center justify-center gap-2 text-[#5a0a0a]`}
+>
+  <span>DILKI</span>
 
-                  <span
-                    className={`${kaushan.className} text-3xl text-[#2f6b3b]`}
-                  >
-                    &
-                  </span>
+  <span
+    className={`${kaushan.className} text-3xl text-[#5a0a0a]`}
+  >
+    &
+  </span>
 
-                  <span>DILKI</span>
-                </h1>
+  <span>NIMESH</span>
+</h1>
                 <p className={`${inter.className} font-regular italic mb-1`}>
                   Together with their parents
                 </p>

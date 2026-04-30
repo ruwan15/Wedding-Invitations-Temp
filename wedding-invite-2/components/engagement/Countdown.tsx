@@ -127,31 +127,32 @@ const items = [
         </p> */}
 
         {/* COUNTER BOX */}
-        <div className="mt-12 rounded-[30px] border border-[#a97818]/40 bg-[#2a120d]/50 p-8 shadow-xl">
+<div className="mt-12 grid grid-cols-3 gap-4 md:gap-8 px-2 md:px-0">
+  {items.map((item) => (
+    <div
+      key={item.label}
+      className="relative rounded-[18px] bg-white px-3 py-6 text-[#2a0608] shadow-lg md:rounded-[24px] md:px-6 md:py-10"
+    >
+      {/* INNER DOTTED BORDER */}
+      <div className="pointer-events-none absolute inset-[6px] rounded-[14px] border-[3px] border-dashed border-[#d4a324]" />
 
-          <div className="grid grid-cols-3 gap-3 md:gap-6">
-            {items.map((item) => (
-              <div
-                key={item.label}
-                className="relative rounded-[16px] bg-white px-2 py-6 text-[#2a0608] shadow-lg md:rounded-[20px] md:p-8"
-              >
-                {/* INNER DOTTED BORDER */}
-                <div className="absolute inset-[6px] rounded-[16px] border-[3px] border-dashed border-[#d4a324]" />
-
-                <div className="relative z-10">
-                  <div className="font-serif text-[34px] leading-none md:text-[60px]">
-                    <AnimatedCounter value={item.value} shouldAnimate={startCountAnimation} />
-                  </div>
-
-                  <div className="mt-4 inline-block rounded-full border border-[#d4a324] bg-[#2a0608] px-3 py-1.5 text-[9px] uppercase tracking-[0.16em] text-[#d4a324] md:mt-6 md:px-4 md:py-2 md:text-xs">
-                    {item.label}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
+      <div className="relative z-10 text-center">
+        {/* NUMBER */}
+        <div className="font-serif text-[34px] leading-none md:text-[64px]">
+          <AnimatedCounter
+            value={item.value}
+            shouldAnimate={startCountAnimation}
+          />
         </div>
+
+        {/* LABEL */}
+        <div className="mt-4 inline-block rounded-full border border-[#d4a324] bg-[#2a0608] px-3 py-1.5 text-[9px] uppercase tracking-[0.16em] text-[#d4a324] md:mt-6 md:px-4 md:py-2 md:text-xs">
+          {item.label}
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
 
         {/* FOOT TEXT */}
         <p className="mt-12 italic text-[#f0dfc9]">

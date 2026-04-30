@@ -1,4 +1,5 @@
 import Image from "next/image";
+import EventPlans from "../EventPlans";
 
 export default function EventDetails() {
   return (
@@ -12,6 +13,8 @@ export default function EventDetails() {
           <h2 className="text-5xl font-serif mt-3">Event Details</h2>
         </div>
       </div>
+
+            <EventPlans />
 
     </section>
   );

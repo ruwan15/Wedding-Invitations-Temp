@@ -14,13 +14,13 @@ export default function FallingPetals() {
   const [items, setItems] = useState<Item[]>([]);
 
   useEffect(() => {
-    const generated = Array.from({ length: 25 }).map((_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      size: Math.random() * 10 + 12,
-      duration: Math.random() * 6 + 6,
-      delay: Math.random() * 5,
-    }));
+const generated = Array.from({ length: 8 }).map((_, i) => ({
+  id: i,
+  left: Math.random() * 100,
+  size: Math.random() * 8 + 10,
+  duration: Math.random() * 8 + 8,
+  delay: Math.random() * 6,
+}));
 
     setItems(generated);
   }, []);

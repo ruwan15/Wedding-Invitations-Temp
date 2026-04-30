@@ -1,4 +1,4 @@
-import { Changa, Kaushan_Script, Racing_Sans_One, Host_Grotesk, Cuprum, Boogaloo, Arimo,Inter} from "next/font/google";
+import { Changa, Kaushan_Script, Racing_Sans_One, Host_Grotesk, Cuprum, Boogaloo, Arimo,Inter, Playfair_Display} from "next/font/google";
 
 export const changa = Changa({
   subsets: ["latin"],
@@ -40,4 +40,9 @@ export const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "600", "700", "800"],
   style: ["normal", "italic"],
+});
+
+export const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["700", "800"],
 });
