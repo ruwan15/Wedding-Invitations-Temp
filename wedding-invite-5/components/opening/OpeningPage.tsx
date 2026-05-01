@@ -61,11 +61,24 @@ export default function OpeningPage() {
                   className="absolute left-1/2 top-[58%] -translate-x-1/2 -translate-y-1/2 h-[76px] w-[76px] md:h-[92px] md:w-[92px] rounded-full"
                 />
 
-                {!opened && (
-                  <div className="absolute left-[60%] top-[62%] animate-bounce text-[38px] md:text-[46px]">
-                    👆
-                  </div>
-                )}
+{!opened && (
+  <div className="absolute left-[60%] top-[62%] animate-bounce">
+<span
+  className="text-[42px] md:text-[52px]"
+  style={{
+    opacity: 0.9,
+    filter: "brightness(1.1)",
+    textShadow: `
+      0 0 6px rgba(255,200,120,0.6),
+      0 0 14px rgba(255,170,80,0.5),
+      0 0 24px rgba(255,140,60,0.4)
+    `,
+  }}
+>
+  👆
+</span>
+  </div>
+)}
 
                 {opened && (
                   <div className="absolute left-1/2 bottom-[20%] z-10 h-[190px] w-[70%] -translate-x-1/2 animate-letter rounded-t-[18px] bg-[#fff7e8] border border-[#d7b985] shadow-2xl p-6 text-center">
