@@ -4,24 +4,16 @@ import { CalendarDays, MapPin } from "lucide-react";
 
 export default function EventPlans() {
   return (
-    <section className="py-24 px-5 relative overflow-hidden">
-
-      {/* 🌿 Background */}
-      <div className="absolute inset-0 -z-10">
+    <section className="relative overflow-hidden py-16 px-3 md:py-24 md:px-5">
+      {/* 🌿 Background inside this section only */}
+      <div className="absolute inset-0 z-0">
         <div className="w-full h-full bg-[url('/green-bg.jpg')] bg-cover bg-center blur-[6px] scale-110 opacity-70" />
+        <div className="absolute inset-0 bg-white/25" />
       </div>
 
-      {/* Title */}
-      {/* <div className="text-center mb-14">
-        <h3 className="text-[42px] font-[cursive] text-[#2f4f3e] opacity-70">
-          Our Plans
-        </h3>
-      </div> */}
-
       {/* Card */}
-      <div className="flex justify-center">
-        <div className="bg-white rounded-[20px] shadow-[0_20px_60px_rgba(0,0,0,0.12)] p-6 w-[320px]">
-
+      <div className="relative z-10 flex justify-center">
+        <div className="bg-white rounded-[20px] shadow-[0_20px_60px_rgba(0,0,0,0.12)] p-5 md:p-6 w-[340px] md:w-[380px]">
           {/* Map */}
           <div className="w-full h-[180px] rounded-[12px] overflow-hidden mb-5">
             <img
@@ -31,21 +23,17 @@ export default function EventPlans() {
             />
           </div>
 
-          {/* Details */}
           <h4 className="text-xl font-serif text-center text-[#1f3d2b]">
             Wedding Ceremony
           </h4>
 
-          <p className="text-center text-sm text-gray-500 mt-1">
-            10:00 AM
-          </p>
+          <p className="text-center text-sm text-gray-500 mt-1">10:00 AM</p>
 
           <p className="text-center text-sm text-gray-500 mb-6">
             Hilton Colombo
           </p>
 
-          {/* Buttons */}
-          <div className="flex gap-3">
+          <div className="flex gap-2 md:gap-3">
             <a
               href="https://maps.google.com"
               target="_blank"
@@ -60,10 +48,8 @@ export default function EventPlans() {
               Add to Calendar
             </button>
           </div>
-
         </div>
       </div>
-
     </section>
   );
 }
